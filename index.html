@@ -24,7 +24,6 @@
       display: flex;
       height: 35rem;
       width: 100%;
-      border: solid 1px black;
       overflow: hidden;
       background: linear-gradient(to bottom, #b3e0ff 0%, #e6f7ff 100%);
     }
@@ -64,6 +63,151 @@
     .main header div p {
       font-size: 1.5rem;
       text-align: center;
+    }
+
+    /* Fade in */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Slide up (no horizontal movement) */
+    @keyframes slideUp {
+      from {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Pulse (scale stays within bounds) */
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Subtle rotate (no overflow, stays centered) */
+    @keyframes rotate {
+      from {
+        transform: rotate(-5deg);
+      }
+      50% {
+        transform: rotate(5deg);
+      }
+      to {
+        transform: rotate(-5deg);
+      }
+    }
+
+    /* Classes for use */
+    .animated-fade-in {
+      animation: fadeIn 1.2s ease;
+    }
+
+    .animated-slide-up {
+      animation: slideUp 1s cubic-bezier(0.4, 2, 0.3, 1);
+    }
+
+    .animated-pulse {
+      animation: pulse 1.5s infinite;
+    }
+
+    .animated-rotate {
+      animation: rotate 2s linear infinite;
+    }
+
+    /* Left to right auto scroll */
+    .auto-scroll-left-to-right {
+      overflow: hidden;
+      position: relative;
+    }
+    .auto-scroll-left-to-right > * {
+      position: absolute;
+      left: -100%;
+      top: 0;
+      animation: scroll-left-to-right 8s linear infinite;
+    }
+    @keyframes scroll-left-to-right {
+      0% {
+        left: -100%;
+      }
+      100% {
+        left: 100%;
+      }
+    }
+
+    /* Right to left auto scroll */
+    .auto-scroll-right-to-left {
+      overflow: hidden;
+      position: relative;
+    }
+    .auto-scroll-right-to-left > * {
+      position: absolute;
+      left: 100%;
+      top: 0;
+      animation: scroll-right-to-left 8s linear infinite;
+    }
+    @keyframes scroll-right-to-left {
+      0% {
+        left: 100%;
+      }
+      100% {
+        left: -100%;
+      }
+    }
+
+    /* Top to bottom auto scroll */
+    .auto-scroll-top-to-bottom {
+      overflow: hidden;
+      position: relative;
+    }
+    .auto-scroll-top-to-bottom > * {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      animation: scroll-top-to-bottom 8s linear infinite;
+    }
+    @keyframes scroll-top-to-bottom {
+      0% {
+        top: -100%;
+      }
+      100% {
+        top: 100%;
+      }
+    }
+
+    /* Bottom to top auto scroll */
+    .auto-scroll-bottom-to-top {
+      overflow: hidden;
+      position: relative;
+    }
+    .auto-scroll-bottom-to-top > * {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      animation: scroll-bottom-to-top 8s linear infinite;
+    }
+    @keyframes scroll-bottom-to-top {
+      0% {
+        top: 100%;
+      }
+      100% {
+        top: -100%;
+      }
     }
   </style>
   <body>
@@ -145,7 +289,6 @@
       "span",
       "p",
       "a",
-      "img",
       "ul",
       "li",
       "section",
@@ -155,31 +298,182 @@
       "article",
       "aside",
       "main",
-      "button",
-      "input",
-      "form",
       "label",
-      "table",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+    ];
+
+    const proceduralWebsitePhrases = [
+      "This website never ends.",
+      "It goes on forever.",
+      "See, it never stops.",
+      "Every scroll reveals something new.",
+      "The content is endless.",
+      "It's a journey with no finish line.",
+      "Infinite possibilities await.",
+      "There's always more to discover.",
+      "No two visits are the same.",
+      "The adventure continues as you scroll.",
+      "It's a boundless digital landscape.",
+      "You can explore endlessly.",
+      "The website keeps evolving.",
+      "There's no bottom to this page.",
+      "It generates as you go.",
+    ];
+
+    const randomFonts = [
+      "Arial, sans-serif",
+      "'Segoe UI', sans-serif",
+      "'Roboto', sans-serif",
+      "'Open Sans', sans-serif",
+      "'Lato', sans-serif",
+      "'Montserrat', sans-serif",
+      "'Oswald', sans-serif",
+      "'Merriweather', serif",
+      "'Playfair Display', serif",
+      "'Pacifico', cursive",
+      "'Indie Flower', cursive",
+      "'Bebas Neue', sans-serif",
+      "'Quicksand', sans-serif",
+      "'Nunito', sans-serif",
+      "'Raleway', sans-serif",
+    ];
+
+    const randomBorderStyles = [
+      "2px solid #3498db",
+      "3px dashed #e67e22",
+      "1px dotted #9b59b6",
+      "4px double #2ecc71",
+      "5px groove #e74c3c",
+      "2px ridge #1abc9c",
+      "3px inset #34495e",
+      "3px outset #f1c40f",
+      "0px none",
+      "0px hidden",
+    ];
+
+    const animationClasses = [
+      "animated-fade-in",
+      "animated-slide-up",
+      "animated-pulse",
+      "animated-rotate",
+    ];
+
+    const autoScrollClassNames = [
+      "auto-scroll-left-to-right",
+      "auto-scroll-right-to-left",
+      "auto-scroll-top-to-bottom",
+      "auto-scroll-bottom-to-top",
+    ];
+
+    const fontWeights = [
+      "100", // Thin
+      "200", // Extra Light
+      "300", // Light
+      "400", // Normal
+      "500", // Medium
+      "600", // Semi Bold
+      "700", // Bold
+      "800", // Extra Bold
+      "900", // Black
     ];
 
     const upperBoundDiv = document.getElementById("upper-bound");
     const lowerBoundDiv = document.getElementById("lower-bound");
     const lowerBound = lowerBoundDiv.getBoundingClientRect();
 
-    console.log("lowerbound", lowerBound);
+    const genRandomNum = (Max) => {
+      return Math.floor(Math.random() * Max);
+    };
+
+    function getRandomGradient() {
+      const angle = Math.floor(Math.random() * 360);
+      const color1 = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
+      const color2 = `hsl(${Math.floor(Math.random() * 360)}, 80%, 90%)`;
+      return `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+    }
+
+    function getRandomSVGBackground(width = 800, height = 600) {
+      const color1 = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
+      const color2 = `hsl(${Math.floor(Math.random() * 360)}, 80%, 90%)`;
+      const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${color1}" />
+        <stop offset="100%" stop-color="${color2}" />
+      </linearGradient>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#g)" />
+    <circle cx="${Math.random() * width}" cy="${Math.random() * height}" r="${
+        Math.random() * 100 + 50
+      }" fill="${color1}" opacity="0.2"/>
+    <circle cx="${Math.random() * width}" cy="${Math.random() * height}" r="${
+        Math.random() * 80 + 30
+      }" fill="${color2}" opacity="0.2"/>
+  </svg>`;
+      return `url('data:image/svg+xml;utf8,${encodeURIComponent(svg)}')`;
+    }
+
+    function getSubtleBackgroundColor() {
+      // Generates a soft pastel color using HSL
+      const hue = Math.floor(Math.random() * 360);
+      const saturation = 60 + Math.floor(Math.random() * 20); // 60-80%
+      const lightness = 85 + Math.floor(Math.random() * 10); // 85-95%
+      return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    }
 
     const generate = (isTop) => {
       const div = document.createElement("div");
-      const h1 = document.createElement("h1");
-      h1.textContent = "hello";
-      div.append(h1);
+      div.style.display = "flex";
+      div.style.minHeight = `${genRandomNum(100)}vh`;
+      div.style.background =
+        genRandomNum(2) === 1 ? getRandomSVGBackground() : getRandomGradient();
+      //const h1 = document.createElement("h1");
+      //h1.textContent = "hello";
+      //div.append(h1);
       div.classList.add(isTop == true ? "temporary-upper" : "temporary-lower");
       if (isTop) upperBoundDiv.insertAdjacentElement("afterend", div);
       else lowerBoundDiv.insertAdjacentElement("beforebegin", div);
       const temp = document.querySelectorAll(
         isTop == true ? ".temporary-lower" : ".temporary-upper"
       );
+      const toAppend = document.querySelectorAll(
+        isTop != true ? ".temporary-lower" : ".temporary-upper"
+      );
+
+      for (let i = 0; i < genRandomNum(10); i++) {
+        const element = document.createElement(
+          htmlElements[genRandomNum(htmlElements.length)]
+        );
+        element.style.border =
+          randomBorderStyles[genRandomNum(randomBorderStyles.length)];
+        element.style.fontFamily = randomFonts[genRandomNum(randomFonts)];
+        element.textContent =
+          proceduralWebsitePhrases[
+            genRandomNum(proceduralWebsitePhrases.length)
+          ];
+        if (genRandomNum(10) < 5)
+          element.classList.add(
+            autoScrollClassNames[genRandomNum(autoScrollClassNames.length)]
+          );
+        element.style.backgroundColor = getSubtleBackgroundColor();
+        element.style.padding = `${genRandomNum(5)}rem`;
+        element.style.borderRadius = `${genRandomNum(5)}rem`;
+        element.style.margin = `${genRandomNum(5)}rem`;
+        element.style.fontSize = `${genRandomNum(6)}rem`
+        element.style.fontWeight = fontWeights[genRandomNum(fontWeights.lenght)]
+        /* element.classList.add(
+          animationClasses[genRandomNum(animationClasses.length)]
+        ); */
+        toAppend[isTop ? 0 : toAppend.length - 1].append(element);
+      }
+      //console.log(temp[0]);
       temp.forEach((element) => element.remove());
+      //console.log(htmlElements[genRandomNum(htmlElements.length)]);
     };
 
     window.onscroll = () => {
@@ -188,8 +482,6 @@
       if (upperBound.y == 0) {
         generate(true);
       }
-
-      console.log(lowerBound.y);
       if (Math.floor(lowerBound.y) == 545) {
         generate(false);
       }
