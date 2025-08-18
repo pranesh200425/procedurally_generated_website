@@ -215,8 +215,40 @@
         top: -100%;
       }
     }
+    #mobile-overlay {
+  /* Initially hidden */
+  display: none; 
+
+  /* Full-screen styling */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #07304b;
+  color: white;
+  z-index: 9999; /* Ensures it's on top of everything */
+
+  /* Centering the message box */
+  justify-content: center;
+  align-items: center;
+}
+
+#mobile-overlay .message-box {
+  text-align: center;
+  padding: 2rem;
+  border: 2px solid white;
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+}
   </style>
   <body>
+    <div id="mobile-overlay">
+    <div class="message-box">
+      <h1>Please view on a desktop 🖥️</h1>
+      <p>This experience is designed for larger screens.</p>
+      </div>
+    </div>
     <div id="upper-bound"></div>
     <div class="main">
       <canvas class="star-canvas"></canvas>
@@ -230,6 +262,13 @@
     <div id="lower-bound"></div>
   </body>
   <script>
+
+    if (window.innerWidth < 768) {
+    // It's likely a mobile device 📱
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    mobileOverlay.style.display = 'flex'; // Show the message
+  } 
+
     // Twinkling stars
     let stars = [];
     function initStars(canvas) {
@@ -583,6 +622,7 @@
       if (lowerBound.top <= window.innerHeight + 5) {
         generate(false);
       }
+      console.log(window.innerWidth)
     };
   </script>
 </html>
