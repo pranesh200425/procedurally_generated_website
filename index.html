@@ -386,8 +386,8 @@
     const lowerBoundDiv = document.getElementById("lower-bound");
     const lowerBound = lowerBoundDiv.getBoundingClientRect();
 
-    const genRandomNum = (Max) => {
-      return Math.floor(Math.random() * Max);
+    const genRandomNum = (Max, Min = 0) => {
+      return Math.floor(Math.random() * Max + Min);
     };
 
     function getRandomGradient() {
@@ -426,15 +426,49 @@
       return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     }
 
+    function getRandomFontColor() {
+      // Generates a readable, vibrant color using HSL
+      const hue = Math.floor(Math.random() * 360);
+      const saturation = 60 + Math.floor(Math.random() * 30); // 60-90%
+      const lightness = 30 + Math.floor(Math.random() * 40); // 30-70%
+      return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    }
+
+    function getRandomImageUrl() {
+      // Uses Unsplash random images with a random size and topic
+      const width = 800 + Math.floor(Math.random() * 400);
+      const height = 600 + Math.floor(Math.random() * 300);
+      const topics = [
+        "nature",
+        "space",
+        "abstract",
+        "water",
+        "mountain",
+        "forest",
+        "sky",
+        "city",
+      ];
+      const topic = topics[Math.floor(Math.random() * topics.length)];
+      return `https://source.unsplash.com/random/${width}x${height}/?${topic}`;
+    }
+
     const generate = (isTop) => {
       const div = document.createElement("div");
       div.style.display = "flex";
+      div.style.flexWrap = "wrap";
+      div.style.padding = `${genRandomNum(4)}rem`;
       div.style.minHeight = `${genRandomNum(100)}vh`;
       div.style.background =
         genRandomNum(2) === 1 ? getRandomSVGBackground() : getRandomGradient();
+      div.style.maxWidth = "100%";
+      /* div.style.backgroundImage = `url('${getRandomImageUrl()}')`;
+      div.style.backgroundSize = "cover";
+      div.style.backgroundRepeat = "no-repeat";
+      div.style.backgroundPosition = "center"; */
       //const h1 = document.createElement("h1");
       //h1.textContent = "hello";
       //div.append(h1);
+
       div.classList.add(isTop == true ? "temporary-upper" : "temporary-lower");
       if (isTop) upperBoundDiv.insertAdjacentElement("afterend", div);
       else lowerBoundDiv.insertAdjacentElement("beforebegin", div);
@@ -456,16 +490,29 @@
           proceduralWebsitePhrases[
             genRandomNum(proceduralWebsitePhrases.length)
           ];
-        if (genRandomNum(10) < 5)
-          element.classList.add(
+        if (genRandomNum(10) < 5) {
+          const slideshowDiv = document.createElement("div");
+          slideshowDiv.style.position = "relative";
+          slideshowDiv.style.overflow = "hidden";
+          slideshowDiv.style.height = "6rem";
+          slideshowDiv.style.width = "100%";
+          slideshowDiv.style.background = getRandomGradient();
+          // Pick a random auto-scroll class
+          slideshowDiv.classList.add(
             autoScrollClassNames[genRandomNum(autoScrollClassNames.length)]
           );
+        }
+        element.style.display = 'flex'
+        element.style.justifyContent = 'center'
+        element.style.alignItems = 'center'
         element.style.backgroundColor = getSubtleBackgroundColor();
-        element.style.padding = `${genRandomNum(5)}rem`;
+        element.style.padding = `${genRandomNum(5, 1)}rem`;
         element.style.borderRadius = `${genRandomNum(5)}rem`;
         element.style.margin = `${genRandomNum(5)}rem`;
-        element.style.fontSize = `${genRandomNum(6)}rem`
-        element.style.fontWeight = fontWeights[genRandomNum(fontWeights.lenght)]
+        element.style.fontSize = `${genRandomNum(6)}rem`;
+        //element.style.color = getRandomFontColor();
+        element.style.fontWeight =
+          fontWeights[genRandomNum(fontWeights.lenght)];
         /* element.classList.add(
           animationClasses[genRandomNum(animationClasses.length)]
         ); */
