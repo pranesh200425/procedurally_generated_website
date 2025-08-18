@@ -216,37 +216,37 @@
       }
     }
     #mobile-overlay {
-  /* Initially hidden */
-  display: none; 
+      /* Initially hidden */
+      display: none;
 
-  /* Full-screen styling */
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #07304b;
-  color: white;
-  z-index: 9999; /* Ensures it's on top of everything */
+      /* Full-screen styling */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #07304b;
+      color: white;
+      z-index: 9999; /* Ensures it's on top of everything */
 
-  /* Centering the message box */
-  justify-content: center;
-  align-items: center;
-}
+      /* Centering the message box */
+      justify-content: center;
+      align-items: center;
+    }
 
-#mobile-overlay .message-box {
-  text-align: center;
-  padding: 2rem;
-  border: 2px solid white;
-  border-radius: 1rem;
-  background-color: rgba(255, 255, 255, 0.1);
-}
+    #mobile-overlay .message-box {
+      text-align: center;
+      padding: 2rem;
+      border: 2px solid white;
+      border-radius: 1rem;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
   </style>
   <body>
     <div id="mobile-overlay">
-    <div class="message-box">
-      <h1>Please view on a desktop 🖥️</h1>
-      <p>This experience is designed for larger screens.</p>
+      <div class="message-box">
+        <h1>Please view on a desktop 🖥️</h1>
+        <p>This experience is designed for larger screens.</p>
       </div>
     </div>
     <div id="upper-bound"></div>
@@ -262,232 +262,230 @@
     <div id="lower-bound"></div>
   </body>
   <script>
-
     if (window.innerWidth < 768) {
-    // It's likely a mobile device 📱
-    const mobileOverlay = document.getElementById('mobile-overlay');
-    mobileOverlay.style.display = 'flex'; // Show the message
-  } 
-
-    // Twinkling stars
-    let stars = [];
-    function initStars(canvas) {
-      stars = [];
-      const starCount = 120;
-      for (let i = 0; i < starCount; i++) {
-        stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          radius: Math.random() * 1.5 + 0.5,
-          baseAlpha: Math.random() * 0.5 + 0.5,
-          twinkleSpeed: Math.random() * 2 + 1,
-          twinklePhase: Math.random() * Math.PI * 2,
-        });
+      // It's likely a mobile device 📱
+      const mobileOverlay = document.getElementById("mobile-overlay");
+      mobileOverlay.style.display = "flex"; // Show the message
+    } else {
+      // Twinkling stars
+      let stars = [];
+      function initStars(canvas) {
+        stars = [];
+        const starCount = 120;
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 1.5 + 0.5,
+            baseAlpha: Math.random() * 0.5 + 0.5,
+            twinkleSpeed: Math.random() * 2 + 1,
+            twinklePhase: Math.random() * Math.PI * 2,
+          });
+        }
       }
-    }
 
-    function animateStars() {
-      const mainDiv = document.querySelector(".main");
-      const canvas = mainDiv.querySelector(".star-canvas");
-      if (
-        canvas.width !== mainDiv.offsetWidth ||
-        canvas.height !== mainDiv.offsetHeight
-      ) {
+      function animateStars() {
+        const mainDiv = document.querySelector(".main");
+        const canvas = mainDiv.querySelector(".star-canvas");
+        if (
+          canvas.width !== mainDiv.offsetWidth ||
+          canvas.height !== mainDiv.offsetHeight
+        ) {
+          canvas.width = mainDiv.offsetWidth;
+          canvas.height = mainDiv.offsetHeight;
+          initStars(canvas);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const time = performance.now() * 0.001;
+
+        stars.forEach((star) => {
+          const alpha =
+            star.baseAlpha +
+            Math.sin(time * star.twinkleSpeed + star.twinklePhase) * 0.9;
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 4);
+          ctx.fillStyle = "white";
+          ctx.globalAlpha = Math.max(0.2, Math.min(1, alpha));
+          ctx.shadowColor = "blue";
+          ctx.shadowBlur = 8;
+          ctx.fill();
+          ctx.globalAlpha = 10;
+          ctx.shadowBlur = 0;
+        });
+
+        requestAnimationFrame(animateStars);
+      }
+
+      window.addEventListener("load", () => {
+        const mainDiv = document.querySelector(".main");
+        const canvas = mainDiv.querySelector(".star-canvas");
         canvas.width = mainDiv.offsetWidth;
         canvas.height = mainDiv.offsetHeight;
         initStars(canvas);
-      }
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const time = performance.now() * 0.001;
-
-      stars.forEach((star) => {
-        const alpha =
-          star.baseAlpha +
-          Math.sin(time * star.twinkleSpeed + star.twinklePhase) * 0.9;
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 4);
-        ctx.fillStyle = "white";
-        ctx.globalAlpha = Math.max(0.2, Math.min(1, alpha));
-        ctx.shadowColor = "blue";
-        ctx.shadowBlur = 8;
-        ctx.fill();
-        ctx.globalAlpha = 10;
-        ctx.shadowBlur = 0;
+        animateStars();
       });
 
-      requestAnimationFrame(animateStars);
-    }
+      const htmlElements = [
+        "div",
+        "span",
+        "p",
+        "a",
+        "ul",
+        "li",
+        "section",
+        "header",
+        "footer",
+        "nav",
+        "article",
+        "aside",
+        "main",
+        "label",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+      ];
 
-    window.addEventListener("load", () => {
-      const mainDiv = document.querySelector(".main");
-      const canvas = mainDiv.querySelector(".star-canvas");
-      canvas.width = mainDiv.offsetWidth;
-      canvas.height = mainDiv.offsetHeight;
-      initStars(canvas);
-      animateStars();
-    });
+      const proceduralWebsitePhrases = [
+        "This website never ends.",
+        "It goes on forever.",
+        "See, it never stops.",
+        "Every scroll reveals something new.",
+        "The content is endless.",
+        "It's a journey with no finish line.",
+        "Infinite possibilities await.",
+        "There's always more to discover.",
+        "No two visits are the same.",
+        "The adventure continues as you scroll.",
+        "It's a boundless digital landscape.",
+        "You can explore endlessly.",
+        "The website keeps evolving.",
+        "There's no bottom to this page.",
+        "It generates as you go.",
+        "This website never ends.",
+        "Keep scrolling, it keeps going.",
+        "See? It never stops.",
+        "There is no bottom here.",
+        "Welcome to a page without an end.",
+        "The content is infinite.",
+        "It just keeps unfolding.",
+        "You've only seen the beginning.",
+        "There's no footer on this page.",
+        "An endless digital landscape.",
 
-    const htmlElements = [
-      "div",
-      "span",
-      "p",
-      "a",
-      "ul",
-      "li",
-      "section",
-      "header",
-      "footer",
-      "nav",
-      "article",
-      "aside",
-      "main",
-      "label",
-      "h1",
-      "h2",
-      "h3",
-      "h4",
-      "h5",
-      "h6",
-    ];
+        // User-centric & Questioning
+        "How far down can you go?",
+        "Where does this page lead?",
+        "What will you discover next?",
+        "Think you can reach the end?",
+        "Lost yet? Good.",
+        "Still with us?",
+        "Don't worry about getting lost, there's no map.",
 
-    const proceduralWebsitePhrases = [
-      "This website never ends.",
-      "It goes on forever.",
-      "See, it never stops.",
-      "Every scroll reveals something new.",
-      "The content is endless.",
-      "It's a journey with no finish line.",
-      "Infinite possibilities await.",
-      "There's always more to discover.",
-      "No two visits are the same.",
-      "The adventure continues as you scroll.",
-      "It's a boundless digital landscape.",
-      "You can explore endlessly.",
-      "The website keeps evolving.",
-      "There's no bottom to this page.",
-      "It generates as you go.",
-      "This website never ends.",
-      "Keep scrolling, it keeps going.",
-      "See? It never stops.",
-      "There is no bottom here.",
-      "Welcome to a page without an end.",
-      "The content is infinite.",
-      "It just keeps unfolding.",
-      "You've only seen the beginning.",
-      "There's no footer on this page.",
-      "An endless digital landscape.",
+        // Uniqueness & Generation
+        "Generated just for you, right now.",
+        "Refresh to see a new reality.",
+        "No two visits are ever the same.",
+        "This is not a loop.",
+        "Every pixel is brand new.",
+        "This page didn't exist a second ago.",
+        "Built by an algorithm, explored by you.",
+        "Witnessing digital creation in real-time.",
+        "A unique experience, every time.",
+        "You are the first person to see this exact page.",
 
-      // User-centric & Questioning
-      "How far down can you go?",
-      "Where does this page lead?",
-      "What will you discover next?",
-      "Think you can reach the end?",
-      "Lost yet? Good.",
-      "Still with us?",
-      "Don't worry about getting lost, there's no map.",
+        // Metaphorical & Evocative
+        "Explore the infinite.",
+        "A river of content that never runs dry.",
+        "The architecture is always changing.",
+        "Navigating a dream.",
+        "This is the ghost in the machine.",
+        "A website that breathes.",
+        "Tumbling down the rabbit hole.",
+        "Beyond the boundaries of a normal site.",
+        "The algorithm is dreaming.",
+      ];
 
-      // Uniqueness & Generation
-      "Generated just for you, right now.",
-      "Refresh to see a new reality.",
-      "No two visits are ever the same.",
-      "This is not a loop.",
-      "Every pixel is brand new.",
-      "This page didn't exist a second ago.",
-      "Built by an algorithm, explored by you.",
-      "Witnessing digital creation in real-time.",
-      "A unique experience, every time.",
-      "You are the first person to see this exact page.",
+      const randomFonts = [
+        "Arial, sans-serif",
+        "'Segoe UI', sans-serif",
+        "'Roboto', sans-serif",
+        "'Open Sans', sans-serif",
+        "'Lato', sans-serif",
+        "'Montserrat', sans-serif",
+        "'Oswald', sans-serif",
+        "'Merriweather', serif",
+        "'Playfair Display', serif",
+        "'Pacifico', cursive",
+        "'Indie Flower', cursive",
+        "'Bebas Neue', sans-serif",
+        "'Quicksand', sans-serif",
+        "'Nunito', sans-serif",
+        "'Raleway', sans-serif",
+      ];
 
-      // Metaphorical & Evocative
-      "Explore the infinite.",
-      "A river of content that never runs dry.",
-      "The architecture is always changing.",
-      "Navigating a dream.",
-      "This is the ghost in the machine.",
-      "A website that breathes.",
-      "Tumbling down the rabbit hole.",
-      "Beyond the boundaries of a normal site.",
-      "The algorithm is dreaming.",
-    ];
+      const randomBorderStyles = [
+        "2px solid #3498db",
+        "3px dashed #e67e22",
+        "1px dotted #9b59b6",
+        "4px double #2ecc71",
+        "5px groove #e74c3c",
+        "2px ridge #1abc9c",
+        "3px inset #34495e",
+        "3px outset #f1c40f",
+        "0px none",
+        "0px hidden",
+      ];
 
-    const randomFonts = [
-      "Arial, sans-serif",
-      "'Segoe UI', sans-serif",
-      "'Roboto', sans-serif",
-      "'Open Sans', sans-serif",
-      "'Lato', sans-serif",
-      "'Montserrat', sans-serif",
-      "'Oswald', sans-serif",
-      "'Merriweather', serif",
-      "'Playfair Display', serif",
-      "'Pacifico', cursive",
-      "'Indie Flower', cursive",
-      "'Bebas Neue', sans-serif",
-      "'Quicksand', sans-serif",
-      "'Nunito', sans-serif",
-      "'Raleway', sans-serif",
-    ];
+      const animationClasses = [
+        "animated-fade-in",
+        "animated-slide-up",
+        "animated-pulse",
+        "animated-rotate",
+      ];
 
-    const randomBorderStyles = [
-      "2px solid #3498db",
-      "3px dashed #e67e22",
-      "1px dotted #9b59b6",
-      "4px double #2ecc71",
-      "5px groove #e74c3c",
-      "2px ridge #1abc9c",
-      "3px inset #34495e",
-      "3px outset #f1c40f",
-      "0px none",
-      "0px hidden",
-    ];
+      const autoScrollClassNames = [
+        "auto-scroll-left-to-right",
+        "auto-scroll-right-to-left",
+        "auto-scroll-top-to-bottom",
+        "auto-scroll-bottom-to-top",
+      ];
 
-    const animationClasses = [
-      "animated-fade-in",
-      "animated-slide-up",
-      "animated-pulse",
-      "animated-rotate",
-    ];
+      const fontWeights = [
+        "100", // Thin
+        "200", // Extra Light
+        "300", // Light
+        "400", // Normal
+        "500", // Medium
+        "600", // Semi Bold
+        "700", // Bold
+        "800", // Extra Bold
+        "900", // Black
+      ];
 
-    const autoScrollClassNames = [
-      "auto-scroll-left-to-right",
-      "auto-scroll-right-to-left",
-      "auto-scroll-top-to-bottom",
-      "auto-scroll-bottom-to-top",
-    ];
+      const upperBoundDiv = document.getElementById("upper-bound");
+      const lowerBoundDiv = document.getElementById("lower-bound");
+      const lowerBound = lowerBoundDiv.getBoundingClientRect();
 
-    const fontWeights = [
-      "100", // Thin
-      "200", // Extra Light
-      "300", // Light
-      "400", // Normal
-      "500", // Medium
-      "600", // Semi Bold
-      "700", // Bold
-      "800", // Extra Bold
-      "900", // Black
-    ];
+      const genRandomNum = (Max, Min = 0) => {
+        return Math.floor(Math.random() * Max + Min);
+      };
 
-    const upperBoundDiv = document.getElementById("upper-bound");
-    const lowerBoundDiv = document.getElementById("lower-bound");
-    const lowerBound = lowerBoundDiv.getBoundingClientRect();
+      function getRandomGradient() {
+        const angle = Math.floor(Math.random() * 360);
+        const color1 = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
+        const color2 = `hsl(${Math.floor(Math.random() * 360)}, 80%, 90%)`;
+        return `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+      }
 
-    const genRandomNum = (Max, Min = 0) => {
-      return Math.floor(Math.random() * Max + Min);
-    };
-
-    function getRandomGradient() {
-      const angle = Math.floor(Math.random() * 360);
-      const color1 = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
-      const color2 = `hsl(${Math.floor(Math.random() * 360)}, 80%, 90%)`;
-      return `linear-gradient(${angle}deg, ${color1}, ${color2})`;
-    }
-
-    function getRandomSVGBackground(width = 800, height = 600) {
-      const color1 = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
-      const color2 = `hsl(${Math.floor(Math.random() * 360)}, 80%, 90%)`;
-      const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+      function getRandomSVGBackground(width = 800, height = 600) {
+        const color1 = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
+        const color2 = `hsl(${Math.floor(Math.random() * 360)}, 80%, 90%)`;
+        const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="${color1}" />
@@ -496,133 +494,138 @@
     </defs>
     <rect width="100%" height="100%" fill="url(#g)" />
     <circle cx="${Math.random() * width}" cy="${Math.random() * height}" r="${
-        Math.random() * 100 + 50
-      }" fill="${color1}" opacity="0.2"/>
+          Math.random() * 100 + 50
+        }" fill="${color1}" opacity="0.2"/>
     <circle cx="${Math.random() * width}" cy="${Math.random() * height}" r="${
-        Math.random() * 80 + 30
-      }" fill="${color2}" opacity="0.2"/>
+          Math.random() * 80 + 30
+        }" fill="${color2}" opacity="0.2"/>
   </svg>`;
-      return `url('data:image/svg+xml;utf8,${encodeURIComponent(svg)}')`;
-    }
+        return `url('data:image/svg+xml;utf8,${encodeURIComponent(svg)}')`;
+      }
 
-    function getSubtleBackgroundColor() {
-      // Generates a soft pastel color using HSL
-      const hue = Math.floor(Math.random() * 360);
-      const saturation = 60 + Math.floor(Math.random() * 20); // 60-80%
-      const lightness = 85 + Math.floor(Math.random() * 10); // 85-95%
-      return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-    }
+      function getSubtleBackgroundColor() {
+        // Generates a soft pastel color using HSL
+        const hue = Math.floor(Math.random() * 360);
+        const saturation = 60 + Math.floor(Math.random() * 20); // 60-80%
+        const lightness = 85 + Math.floor(Math.random() * 10); // 85-95%
+        return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+      }
 
-    function getRandomFontColor() {
-      // Generates a readable, vibrant color using HSL
-      const hue = Math.floor(Math.random() * 360);
-      const saturation = 60 + Math.floor(Math.random() * 30); // 60-90%
-      const lightness = 30 + Math.floor(Math.random() * 40); // 30-70%
-      return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-    }
+      function getRandomFontColor() {
+        // Generates a readable, vibrant color using HSL
+        const hue = Math.floor(Math.random() * 360);
+        const saturation = 60 + Math.floor(Math.random() * 30); // 60-90%
+        const lightness = 30 + Math.floor(Math.random() * 40); // 30-70%
+        return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+      }
 
-    function getRandomImageUrl() {
-      // Uses Unsplash random images with a random size and topic
-      const width = 800 + Math.floor(Math.random() * 400);
-      const height = 600 + Math.floor(Math.random() * 300);
-      const topics = [
-        "nature",
-        "space",
-        "abstract",
-        "water",
-        "mountain",
-        "forest",
-        "sky",
-        "city",
-      ];
-      const topic = topics[genRandomNum(topics.length)];
-      return `https://source.unsplash.com/random/${width}x${height}/?${topic}`;
-    }
+      function getRandomImageUrl() {
+        // Uses Unsplash random images with a random size and topic
+        const width = 800 + Math.floor(Math.random() * 400);
+        const height = 600 + Math.floor(Math.random() * 300);
+        const topics = [
+          "nature",
+          "space",
+          "abstract",
+          "water",
+          "mountain",
+          "forest",
+          "sky",
+          "city",
+        ];
+        const topic = topics[genRandomNum(topics.length)];
+        return `https://source.unsplash.com/random/${width}x${height}/?${topic}`;
+      }
 
-    const generate = (isTop) => {
-      const div = document.createElement("div");
-      div.style.display = "flex";
-      div.style.flexWrap = "wrap";
-      div.style.padding = `${genRandomNum(4)}rem`;
-      //div.style.minHeight = `${genRandomNum(100)}vh`;
-      div.style.background =
-        genRandomNum(2) === 1 ? getRandomSVGBackground() : getRandomGradient();
-      div.style.maxWidth = "100%";
-      /* div.style.backgroundImage = `url('${getRandomImageUrl()}')`;
+      const generate = (isTop) => {
+        const div = document.createElement("div");
+        div.style.display = "flex";
+        div.style.flexWrap = "wrap";
+        div.style.padding = `${genRandomNum(4)}rem`;
+        //div.style.minHeight = `${genRandomNum(100)}vh`;
+        div.style.background =
+          genRandomNum(2) === 1
+            ? getRandomSVGBackground()
+            : getRandomGradient();
+        div.style.maxWidth = "100%";
+        /* div.style.backgroundImage = `url('${getRandomImageUrl()}')`;
       div.style.backgroundSize = "cover";
       div.style.backgroundRepeat = "no-repeat";
       div.style.backgroundPosition = "center"; */
-      //const h1 = document.createElement("h1");
-      //h1.textContent = "hello";
-      //div.append(h1);
+        //const h1 = document.createElement("h1");
+        //h1.textContent = "hello";
+        //div.append(h1);
 
-      div.classList.add(isTop == true ? "temporary-upper" : "temporary-lower");
-      if (isTop) upperBoundDiv.insertAdjacentElement("afterend", div);
-      else lowerBoundDiv.insertAdjacentElement("beforebegin", div);
-      const temp = document.querySelectorAll(
-        isTop == true ? ".temporary-lower" : ".temporary-upper"
-      );
-      const toAppend = document.querySelectorAll(
-        isTop != true ? ".temporary-lower" : ".temporary-upper"
-      );
-
-      for (let i = 0; i < genRandomNum(10, 3); i++) {
-        const element = document.createElement(
-          htmlElements[genRandomNum(htmlElements.length)]
+        div.classList.add(
+          isTop == true ? "temporary-upper" : "temporary-lower"
         );
-        element.style.border =
-          randomBorderStyles[genRandomNum(randomBorderStyles.length)];
-        element.style.fontFamily = randomFonts[genRandomNum(randomFonts)];
-        element.textContent =
-          proceduralWebsitePhrases[
-            genRandomNum(proceduralWebsitePhrases.length)
-          ];
-        if (genRandomNum(10) < 5) {
-          const slideshowDiv = document.createElement("div");
-          slideshowDiv.style.position = "relative";
-          slideshowDiv.style.overflow = "hidden";
-          slideshowDiv.style.height = "6rem";
-          slideshowDiv.style.width = "100%";
-          slideshowDiv.style.background = getRandomGradient();
-          // Pick a random auto-scroll class
-          slideshowDiv.classList.add(
-            autoScrollClassNames[genRandomNum(autoScrollClassNames.length)]
+        if (isTop) upperBoundDiv.insertAdjacentElement("afterend", div);
+        else lowerBoundDiv.insertAdjacentElement("beforebegin", div);
+        const temp = document.querySelectorAll(
+          isTop == true ? ".temporary-lower" : ".temporary-upper"
+        );
+        const toAppend = document.querySelectorAll(
+          isTop != true ? ".temporary-lower" : ".temporary-upper"
+        );
+
+        for (let i = 0; i < genRandomNum(10, 3); i++) {
+          const element = document.createElement(
+            htmlElements[genRandomNum(htmlElements.length)]
           );
-        }
-        element.style.display = "flex";
-        element.style.justifyContent = "center";
-        element.style.alignItems = "center";
-        element.style.backgroundColor = getSubtleBackgroundColor();
-        element.style.padding = `${genRandomNum(5, 2)}rem`;
-        element.style.borderRadius = `${genRandomNum(5)}rem`;
-        element.style.margin = `${genRandomNum(5)}rem`;
-        element.style.fontSize = `${genRandomNum(6)}rem`;
-        //element.style.color = getRandomFontColor();
-        element.style.fontWeight =
-          fontWeights[genRandomNum(fontWeights.lenght)];
-        /* element.classList.add(
+          element.style.border =
+            randomBorderStyles[genRandomNum(randomBorderStyles.length)];
+          element.style.fontFamily = randomFonts[genRandomNum(randomFonts)];
+          element.textContent =
+            proceduralWebsitePhrases[
+              genRandomNum(proceduralWebsitePhrases.length)
+            ];
+          if (genRandomNum(10) < 5) {
+            const slideshowDiv = document.createElement("div");
+            slideshowDiv.style.position = "relative";
+            slideshowDiv.style.overflow = "hidden";
+            slideshowDiv.style.height = "6rem";
+            slideshowDiv.style.width = "100%";
+            slideshowDiv.style.background = getRandomGradient();
+            // Pick a random auto-scroll class
+            slideshowDiv.classList.add(
+              autoScrollClassNames[genRandomNum(autoScrollClassNames.length)]
+            );
+          }
+          element.style.display = "flex";
+          element.style.justifyContent = "center";
+          element.style.alignItems = "center";
+          element.style.backgroundColor = getSubtleBackgroundColor();
+          element.style.padding = `${genRandomNum(5, 2)}rem`;
+          element.style.borderRadius = `${genRandomNum(5)}rem`;
+          element.style.margin = `${genRandomNum(5)}rem`;
+          element.style.fontSize = `${genRandomNum(6)}rem`;
+          //element.style.color = getRandomFontColor();
+          element.style.fontWeight =
+            fontWeights[genRandomNum(fontWeights.lenght)];
+          /* element.classList.add(
           animationClasses[genRandomNum(animationClasses.length)]
         ); */
-        toAppend[isTop ? 0 : toAppend.length - 1].append(element);
-      }
-      //console.log(temp[0]);
-      temp.forEach((element) => element.remove());
-      //console.log(htmlElements[genRandomNum(htmlElements.length)]);
-    };
+          toAppend[isTop ? 0 : toAppend.length - 1].append(element);
+        }
+        //console.log(temp[0]);
+        temp.forEach((element) => element.remove());
+        //console.log(htmlElements[genRandomNum(htmlElements.length)]);
+      };
 
-    window.onscroll = () => {
-      const upperBound = upperBoundDiv.getBoundingClientRect();
-      const lowerBound = lowerBoundDiv.getBoundingClientRect();
-      if (upperBound.y == 0) {
-        generate(true);
-      }
-      /* if (Math.floor(lowerBound.y) == 545) {
+      window.onscroll = () => {
+        const upperBound = upperBoundDiv.getBoundingClientRect();
+        const lowerBound = lowerBoundDiv.getBoundingClientRect();
+        if (upperBound.y == 0) {
+          generate(true);
+        }
+        /* if (Math.floor(lowerBound.y) == 545) {
         generate(false);
       } */
-      if (lowerBound.top <= window.innerHeight + 5) {
-        generate(false);
-      }
-      console.log(window.innerWidth)
-    };
+        if (lowerBound.top <= window.innerHeight + 5) {
+          generate(false);
+        }
+        console.log(window.innerWidth);
+      };
+    }
   </script>
 </html>
