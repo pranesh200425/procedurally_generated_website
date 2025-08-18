@@ -577,7 +577,10 @@
       if (upperBound.y == 0) {
         generate(true);
       }
-      if (Math.floor(lowerBound.y) == 545) {
+      /* if (Math.floor(lowerBound.y) == 545) {
+        generate(false);
+      } */
+      if (lowerBound.top <= window.innerHeight + 5) {
         generate(false);
       }
     };
