@@ -25,7 +25,7 @@
       height: 35rem;
       width: 100%;
       overflow: hidden;
-      background: linear-gradient(to bottom, #b3e0ff 0%, #e6f7ff 100%);
+      background: linear-gradient(to bottom, #07304b 0%, #4a768a 100%);
     }
 
     .star-canvas {
@@ -56,8 +56,14 @@
     }
 
     .main header div h1 {
+      width: 60%;
       font-size: 4rem;
+      padding: 1rem 2rem;
       text-align: center;
+      border-radius: 2rem;
+      backdrop-filter: blur(2px);
+      letter-spacing: 7px;
+      background-color: rgba(255, 255, 255, 0.2);
     }
 
     .main header div p {
@@ -260,15 +266,15 @@
       stars.forEach((star) => {
         const alpha =
           star.baseAlpha +
-          Math.sin(time * star.twinkleSpeed + star.twinklePhase) * 0.4;
+          Math.sin(time * star.twinkleSpeed + star.twinklePhase) * 0.9;
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 4);
         ctx.fillStyle = "white";
         ctx.globalAlpha = Math.max(0.2, Math.min(1, alpha));
-        ctx.shadowColor = "white";
+        ctx.shadowColor = "blue";
         ctx.shadowBlur = 8;
         ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = 10;
         ctx.shadowBlur = 0;
       });
 
@@ -323,6 +329,48 @@
       "The website keeps evolving.",
       "There's no bottom to this page.",
       "It generates as you go.",
+      "This website never ends.",
+      "Keep scrolling, it keeps going.",
+      "See? It never stops.",
+      "There is no bottom here.",
+      "Welcome to a page without an end.",
+      "The content is infinite.",
+      "It just keeps unfolding.",
+      "You've only seen the beginning.",
+      "There's no footer on this page.",
+      "An endless digital landscape.",
+
+      // User-centric & Questioning
+      "How far down can you go?",
+      "Where does this page lead?",
+      "What will you discover next?",
+      "Think you can reach the end?",
+      "Lost yet? Good.",
+      "Still with us?",
+      "Don't worry about getting lost, there's no map.",
+
+      // Uniqueness & Generation
+      "Generated just for you, right now.",
+      "Refresh to see a new reality.",
+      "No two visits are ever the same.",
+      "This is not a loop.",
+      "Every pixel is brand new.",
+      "This page didn't exist a second ago.",
+      "Built by an algorithm, explored by you.",
+      "Witnessing digital creation in real-time.",
+      "A unique experience, every time.",
+      "You are the first person to see this exact page.",
+
+      // Metaphorical & Evocative
+      "Explore the infinite.",
+      "A river of content that never runs dry.",
+      "The architecture is always changing.",
+      "Navigating a dream.",
+      "This is the ghost in the machine.",
+      "A website that breathes.",
+      "Tumbling down the rabbit hole.",
+      "Beyond the boundaries of a normal site.",
+      "The algorithm is dreaming.",
     ];
 
     const randomFonts = [
@@ -448,7 +496,7 @@
         "sky",
         "city",
       ];
-      const topic = topics[Math.floor(Math.random() * topics.length)];
+      const topic = topics[genRandomNum(topics.length)];
       return `https://source.unsplash.com/random/${width}x${height}/?${topic}`;
     }
 
@@ -457,7 +505,7 @@
       div.style.display = "flex";
       div.style.flexWrap = "wrap";
       div.style.padding = `${genRandomNum(4)}rem`;
-      div.style.minHeight = `${genRandomNum(100)}vh`;
+      //div.style.minHeight = `${genRandomNum(100)}vh`;
       div.style.background =
         genRandomNum(2) === 1 ? getRandomSVGBackground() : getRandomGradient();
       div.style.maxWidth = "100%";
@@ -479,7 +527,7 @@
         isTop != true ? ".temporary-lower" : ".temporary-upper"
       );
 
-      for (let i = 0; i < genRandomNum(10); i++) {
+      for (let i = 0; i < genRandomNum(10, 3); i++) {
         const element = document.createElement(
           htmlElements[genRandomNum(htmlElements.length)]
         );
@@ -502,11 +550,11 @@
             autoScrollClassNames[genRandomNum(autoScrollClassNames.length)]
           );
         }
-        element.style.display = 'flex'
-        element.style.justifyContent = 'center'
-        element.style.alignItems = 'center'
+        element.style.display = "flex";
+        element.style.justifyContent = "center";
+        element.style.alignItems = "center";
         element.style.backgroundColor = getSubtleBackgroundColor();
-        element.style.padding = `${genRandomNum(5, 1)}rem`;
+        element.style.padding = `${genRandomNum(5, 2)}rem`;
         element.style.borderRadius = `${genRandomNum(5)}rem`;
         element.style.margin = `${genRandomNum(5)}rem`;
         element.style.fontSize = `${genRandomNum(6)}rem`;
